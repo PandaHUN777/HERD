@@ -6,7 +6,6 @@ records the module's own logger emits, and through what those records do NOT
 carry: the value, or any leading part of it.
 """
 
-import importlib
 import logging
 import warnings
 
@@ -325,11 +324,9 @@ def test_other_algorithms_are_refused_naming_the_three_allowed(value):
 
 def _settings_cls(monkeypatch, tmp_path):
     """A stand-in for a service's Settings, with no config.json in reach."""
-    monkeypatch.setenv("HERD_CONFIG_FILE", str(tmp_path / "absent-config.json"))
     from herd_common import base_settings, config_loader
 
-    importlib.reload(config_loader)
-    base_settings = importlib.reload(base_settings)
+    monkeypatch.setattr(config_loader, "CONFIG_FILE", str(tmp_path / "absent-config.json"))
 
     class Settings(base_settings.HerdBaseSettings):
         model_config = {"env_file": None}

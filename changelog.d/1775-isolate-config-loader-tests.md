@@ -1,0 +1,1 @@
+- Tests: Restore the shared config path after tests so shuffled backend suites no longer inherit another test's configuration.
